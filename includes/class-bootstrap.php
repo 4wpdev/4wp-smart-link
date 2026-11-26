@@ -43,6 +43,15 @@ final class Bootstrap {
 		Smart_Link_Body_Image_Gallery::register();
 		Smart_Link_Page_Lightbox_Gallery::register();
 		Smart_Link_Media_Lightbox::register();
+
+		Variable_Cpt::register();
+		Variable_Admin::register();
+		Variable_Shortcode::register();
+		Variable_Block::register();
+		Variable_Elementor::register();
+		Variable_Usage::register();
+		Variable_I18n::register();
+		Variable_Settings::register();
 	}
 
 	/**

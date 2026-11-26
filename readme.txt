@@ -183,6 +183,13 @@ Source and issues: [4wp-smart-link on GitHub](https://github.com/4wpdev/4wp-smar
 
 == Changelog ==
 
+= 1.5.1 =
+* **Smart Variables**: centralized reusable values for Gutenberg (block + shortcode) and Elementor, with admin dashboard, usage tracking and WPML config.
+* Combines the 1.5.0 media lightbox with Smart Variables in one release.
+
+= 1.5.0 =
+* Media lightbox for images, video files and YouTube (filter `forwp_media_lightbox_trigger`).
+
 = 1.4.0 =
 * **Smart Image Gallery** Document sidebar: stats plus **Enlarge for all** and **Organize in lightbox** for body Image blocks.
 * Page lightbox gallery includes body Image blocks when Organize is on; more reliable open for foreign/copied attachment URLs.

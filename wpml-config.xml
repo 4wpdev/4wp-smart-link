@@ -1,0 +1,10 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">forwp_variable</custom-type>
+	</custom-types>
+	<custom-fields>
+		<custom-field action="copy">forwp_variable_value</custom-field>
+		<custom-field action="ignore">forwp_variable_placements</custom-field>
+		<custom-field action="ignore">forwp_variable_usage_count</custom-field>
+	</custom-fields>
+</wpml-config>

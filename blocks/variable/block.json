@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "forwp/variable",
+	"title": "4WP Variable",
+	"category": "widgets",
+	"icon": "editor-code",
+	"description": "Insert a centralized Smart Variable value. Inherits surrounding text styles.",
+	"keywords": ["4wp", "variable", "smart", "metric"],
+	"textdomain": "4wp-smart-link",
+	"supports": {
+		"html": false,
+		"className": true,
+		"color": false,
+		"typography": false
+	},
+	"attributes": {
+		"slug": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "forwp-smart-link-variable-editor"
+}
