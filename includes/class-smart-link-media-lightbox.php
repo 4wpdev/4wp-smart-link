@@ -52,7 +52,7 @@ final class Smart_Link_Media_Lightbox {
 	/**
 	 * Expand button; enqueues the lightbox script and styles.
 	 *
-	 * @param array<string, mixed> $args type, src, title, format, label, position (top|bottom).
+	 * @param array<string, mixed> $args type, src, title, format, label, position (top|bottom|cover), icon (expand|play).
 	 * @return string
 	 */
 	public static function trigger( array $args ): string {
@@ -66,7 +66,13 @@ final class Smart_Link_Media_Lightbox {
 		$title  = (string) ( $args['title'] ?? '' );
 		$label  = (string) ( $args['label'] ?? ( 'image' === $type ? __( 'Enlarge image', '4wp-smart-link' ) : __( 'Open video in lightbox', '4wp-smart-link' ) ) );
 
-		$position = 'bottom' === ( $args['position'] ?? '' ) ? ' is-bottom' : '';
+		$position = sanitize_key( (string) ( $args['position'] ?? '' ) );
+		$position = in_array( $position, array( 'bottom', 'cover' ), true ) ? ' is-' . $position : '';
+		$is_play  = 'play' === ( $args['icon'] ?? '' );
+		$icon     = $is_play
+			? '<span class="forwp-media-lightbox__play" aria-hidden="true"></span>'
+			: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>';
+		$position .= $is_play ? ' has-play' : '';
 
 		self::enqueue();
 
@@ -77,7 +83,7 @@ final class Smart_Link_Media_Lightbox {
 			esc_attr( $format ),
 			esc_attr( $title ),
 			esc_attr( $label ),
-			'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>',
+			$icon,
 			esc_attr( $position )
 		);
 	}

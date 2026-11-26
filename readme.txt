@@ -183,6 +183,9 @@ Source and issues: [4wp-smart-link on GitHub](https://github.com/4wpdev/4wp-smar
 
 == Changelog ==
 
+= 1.5.2 =
+* Media lightbox trigger: `position => cover` makes the whole media the button; `icon => play` shows a square play icon (used by video cards).
+
 = 1.5.1 =
 * **Smart Variables**: centralized reusable values for Gutenberg (block + shortcode) and Elementor, with admin dashboard, usage tracking and WPML config.
 * Combines the 1.5.0 media lightbox with Smart Variables in one release.
